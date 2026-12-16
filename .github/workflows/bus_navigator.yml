@@ -1,51 +1,45 @@
 
-name: Bus Navigator Frontend CI/CD
+name: Bus Navigator CI/CD
 
 on:
   push:
-    branches: [main, master]
+    branches:
+      - main
+      - master
+
   pull_request:
-    branches: [main, master]
+    branches:
+      - main
+      - master
+
   workflow_dispatch:
 
 permissions:
   contents: read
 
-concurrency:
-  group: frontend-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  build:
-    name: React Frontend Build
+  frontend:
+    name: Frontend Build
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
+      - name: Get source code
         uses: actions/checkout@v4
 
-      - name: Setup Node.js 22
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22.12.0
+          node-version: '22.12.0'
 
-      - name: Check Node and npm
-        run: |
-          node --version
-          npm --version
-
-      - name: Install frontend dependencies
-        working-directory: ./frontend
+      - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Build frontend
-        working-directory: ./frontend
+      - name: Build React project
         run: npm run build
 
-      - name: Upload build files
+      - name: Upload dist
         uses: actions/upload-artifact@v4
         with:
-          name: bus-navigator-frontend
-          path: frontend/dist/
+          name: bus-navigator
+          path: dist/
           if-no-files-found: error
-          retention-days: 7
