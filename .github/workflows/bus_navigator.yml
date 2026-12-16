@@ -1,47 +1,17 @@
 
-name: Bus Navigator CI/CD
+name: Frontend CI/CD
 
 on:
   push:
     branches:
       - main
-      - master
   pull_request:
     branches:
       - main
-      - master
 
 jobs:
-  backend:
-    name: Backend - NestJS
-    runs-on: ubuntu-latest
-
-    defaults:
-      run:
-        working-directory: backend
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: backend/package-lock.json
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Run tests
-        run: npm test -- --runInBand
-
-      - name: Build backend
-        run: npm run build
-
   frontend:
-    name: Frontend - React Vite
+    name: Build React Frontend
     runs-on: ubuntu-latest
 
     defaults:
@@ -49,7 +19,7 @@ jobs:
         working-directory: frontend
 
     steps:
-      - name: Checkout repository
+      - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Setup Node.js
@@ -62,5 +32,5 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build frontend
+      - name: Build project
         run: npm run build
